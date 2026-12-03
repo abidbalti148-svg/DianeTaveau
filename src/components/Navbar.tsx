@@ -16,7 +16,7 @@ interface NavbarProps {
 const NAV_LINKS = [
   { label: 'Books', href: '#books' },
   { label: 'About', href: '#about' },
-  { label: 'The Rules', href: '#inside-the-rules' },
+  { label: 'Showcase', href: '#inside-the-rules' },
   { label: 'School Edition', href: '#school-edition' },
   { label: 'Stage Work', href: '#stage-work' },
   { label: 'Contact', href: '#newsletter' },

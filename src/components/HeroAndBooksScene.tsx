@@ -612,10 +612,10 @@ export function HeroAndBooksScene({ onSelectBook, children }: HeroAndBooksSceneP
                 className="space-y-6 sm:space-y-7 will-change-transform"
               >
                 <p className="text-sm sm:text-base lg:text-[17px] text-white leading-relaxed max-w-2xl mx-auto drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
-                  Diane Taveau has been acting since she was eight and writing plays since she
-                  was ten. In <span className="italic">The Rules</span>, she shares the five
-                  rules she sets with every cast and crew she directs, and why they work far
-                  beyond the theatre.
+                  Step inside and pull up a seat. Diane Taveau has been acting since eight
+                  and writing plays since ten, and now she is sharing the warm, honest
+                  lessons from a lifetime onstage in books you will want right on your
+                  nightstand.
                 </p>
 
                 <div className="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
@@ -709,7 +709,7 @@ export function HeroAndBooksScene({ onSelectBook, children }: HeroAndBooksSceneP
               The Books
             </p>
             <h2 className="font-serif text-3xl sm:text-5xl text-white leading-[1.12] tracking-tight">
-              For The Stage, The Classroom And Bedtime
+              Stories Ready for Your Shelf, Your Classroom, and Bedtime
             </h2>
           </div>
 

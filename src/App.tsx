@@ -89,7 +89,7 @@ export default function App() {
 
       <HeroAndBooksScene onSelectBook={setSelectedBook}>
         <AboutAndMarquee />
-        <InsideTheRules />
+        <InsideTheRules onSelectBook={setSelectedBook} />
         <SchoolEdition onOpenSchoolOrder={setSelectedBook} />
         <NewsletterSection />
       </HeroAndBooksScene>

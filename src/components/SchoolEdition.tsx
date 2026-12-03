@@ -145,13 +145,14 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                     id="school-edition-heading"
                     className="font-serif text-3xl sm:text-4xl lg:text-[2.6rem] xl:text-[2.9rem] text-white leading-[1.12]"
                   >
-                    A Backstage Handbook For Drama Teachers And Student Casts.
+                    A Warm, Inspiring Handbook for Every Drama Teacher and Student Cast.
                   </h2>
                 </div>
 
                 <p className="text-base sm:text-lg lg:text-[1.2rem] text-white leading-relaxed">
-                  The School Edition gives theatre teachers and students practical ways to build
-                  confidence, prepare for a show and work together.
+                  School shows create memories that last a lifetime. Pick up the School
+                  Edition for your classroom or young performer and give them an encouraging
+                  guide they will genuinely love reading.
                 </p>
 
                 <div className="space-y-4 pt-1">
@@ -173,7 +174,7 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                     onClick={() => onOpenSchoolOrder(schoolBook)}
                     className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F9BD0B] hover:bg-[#ffd03b] text-[#111111] font-semibold text-sm sm:text-base tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-white"
                   >
-                    Bring It to Your School
+                    Order Copies for Your School
                     <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
@@ -236,11 +237,11 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                     id="stage-work-heading"
                     className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] xl:text-[2.95rem] text-white leading-[1.12]"
                   >
-                    On stage now, and what’s next.
+                    On stage right now, and what is coming next.
                   </h2>
                   <p className="text-base sm:text-lg lg:text-[1.2rem] text-white leading-relaxed max-w-xl">
-                    Diane’s acting career grew out of the rehearsal room. Here’s what she’s
-                    working on now.
+                    Everything in Diane’s books comes straight from real rehearsals and live
+                    audiences. Take a peek at what she is creating right now.
                   </p>
                 </div>
 
@@ -253,7 +254,8 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                       The Last 5 Years
                     </h3>
                     <p className="text-sm sm:text-base lg:text-[1.08rem] text-white leading-relaxed">
-                      Diane is in the director’s chair for this production.
+                      Diane is welcoming audiences into every note and moment from the
+                      director’s chair.
                     </p>
                   </div>
 
@@ -265,7 +267,8 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                       The Dynamo Club
                     </h3>
                     <p className="text-sm sm:text-base lg:text-[1.08rem] text-white leading-relaxed">
-                      A new play from Diane Taveau.
+                      A fresh, lively new play from Diane’s desk, packed with charm, quick
+                      wit, and plenty of heart.
                     </p>
                   </div>
                 </div>

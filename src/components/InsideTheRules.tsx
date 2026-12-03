@@ -2,18 +2,25 @@ import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight } from 'lucide-react';
-import { THEATRE_RULES } from '../data/authorData';
+import { BOOKS, BookItem } from '../data/authorData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const TOP_BULBS = Array.from({ length: 14 });
 const SIDE_BULBS = Array.from({ length: 7 });
 
-export function InsideTheRules() {
+interface InsideTheRulesProps {
+  onSelectBook: (book: BookItem) => void;
+}
+
+export function InsideTheRules({ onSelectBook }: InsideTheRulesProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const viewportRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
-  const rulesListRef = useRef<HTMLOListElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const slideRefs = useRef<(HTMLDivElement | null)[]>([]);
   const bulbRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const [highlightedRule, setHighlightedRule] = useState<number | null>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -41,7 +48,11 @@ export function InsideTheRules() {
     }
 
     const panel = panelRef.current;
-    if (!panel) return;
+    const viewport = viewportRef.current;
+    const track = trackRef.current;
+    if (!panel || !viewport || !track) return;
+
+    const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
       gsap.from(panel, {
@@ -57,9 +68,8 @@ export function InsideTheRules() {
         },
       });
 
-      // Scroll-driven on/off chase across Top, Left, and Right marquee bulbs
       const updateBulbsOnScroll = (progress: number) => {
-        const step = Math.floor(progress * 18); // switches state smoothly 18 times as you scroll
+        const step = Math.floor(progress * 28);
         bulbRefs.current.forEach((el, index) => {
           if (!el) return;
           const isOn = (index + step) % 2 === 0;
@@ -69,27 +79,76 @@ export function InsideTheRules() {
 
       updateBulbsOnScroll(0);
 
-      ScrollTrigger.create({
-        trigger: panel,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true,
-        invalidateOnRefresh: true,
-        refreshPriority: -3,
-        onUpdate: (self) => {
-          updateBulbsOnScroll(self.progress);
-        },
+      // Desktop: pin marquee showcase and glide horizontally across all 3 books
+      mm.add('(min-width: 1024px)', () => {
+        gsap.to(track, {
+          x: () => {
+            const container = track.parentElement;
+            if (!container) return 0;
+            return -(track.scrollWidth - container.clientWidth);
+          },
+          ease: 'none',
+          scrollTrigger: {
+            trigger: viewport,
+            start: 'top top',
+            end: () => `+=${Math.round(window.innerWidth * 2)}`,
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.6,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            refreshPriority: -3,
+            onUpdate: (self) => {
+              updateBulbsOnScroll(self.progress);
+              const idx = Math.min(BOOKS.length - 1, Math.round(self.progress * (BOOKS.length - 1)));
+              setActiveIndex(idx);
+            },
+          },
+        });
       });
-    }, panelRef);
 
-    return () => ctx.revert();
+      // Mobile / Tablet: gentle horizontal slide-in per book card as user scrolls down
+      mm.add('(max-width: 1023px)', () => {
+        ScrollTrigger.create({
+          trigger: panel,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+          invalidateOnRefresh: true,
+          refreshPriority: -3,
+          onUpdate: (self) => {
+            updateBulbsOnScroll(self.progress);
+          },
+        });
+
+        slideRefs.current.forEach((slide, idx) => {
+          if (!slide || idx === 0) return;
+          gsap.fromTo(
+            slide,
+            { x: 42, opacity: 0.15 },
+            {
+              x: 0,
+              opacity: 1,
+              ease: 'power2.out',
+              scrollTrigger: {
+                trigger: slide,
+                start: 'top 88%',
+                end: 'top 42%',
+                scrub: 0.5,
+                invalidateOnRefresh: true,
+                refreshPriority: -3,
+              },
+            }
+          );
+        });
+      });
+    }, sectionRef);
+
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
-
-  const handleFocusRules = () => {
-    rulesListRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    setHighlightedRule(0);
-    window.setTimeout(() => setHighlightedRule(null), 2200);
-  };
 
   // Bulb index offsets: Left (0..6), Top (7..20), Right (21..27)
   const setBulbRef = (globalIndex: number) => (el: HTMLSpanElement | null) => {
@@ -98,149 +157,159 @@ export function InsideTheRules() {
 
   return (
     <section
+      ref={sectionRef}
       id="inside-the-rules"
-      aria-labelledby="inside-rules-heading"
-      className="relative py-10 sm:py-16 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-16 overflow-x-clip"
+      aria-label="Featured Books Showcase"
+      className="relative py-10 sm:py-16 lg:py-0 overflow-x-clip"
     >
       <div
-        ref={panelRef}
-        className="relative z-10 max-w-6xl mx-auto overflow-hidden rounded-sm border-[8px] sm:border-[10px] border-[#C9952C] bg-[#160410] shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
+        ref={viewportRef}
+        className="w-full lg:h-screen lg:pt-14 lg:flex lg:items-center px-4 sm:px-8 lg:px-14"
       >
-        {/* Clean borderless theatre auditorium artwork background */}
-        <img
-          src="/assets/extracted/theatre-auditorium-inner.jpg"
-          alt=""
-          aria-hidden="true"
-          referrerPolicy="no-referrer"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-
-        {/* Measured crimson/dark contrast scrim for WCAG AA legibility */}
         <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#1a050b]/80 via-[#180612]/68 to-[#0b0614]/82"
-        />
-
-        {/* TOP MARQUEE BULBS (Frame 4 placement along top edge) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-6 sm:inset-x-10 top-1 sm:top-1.5 z-20 flex items-center justify-between"
+          ref={panelRef}
+          className="relative z-10 w-full max-w-6xl mx-auto overflow-hidden rounded-sm border-[8px] sm:border-[10px] border-[#C9952C] bg-[#160410] shadow-[0_30px_80px_rgba(0,0,0,0.85)]"
         >
-          {TOP_BULBS.map((_, i) => (
-            <span
-              key={`top-${i}`}
-              ref={setBulbRef(SIDE_BULBS.length + i)}
-              className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-[opacity,transform,background-color,box-shadow] duration-150"
-            />
-          ))}
-        </div>
+          {/* Clean borderless theatre auditorium artwork background */}
+          <img
+            src="/assets/extracted/theatre-auditorium-inner.jpg"
+            alt=""
+            aria-hidden="true"
+            referrerPolicy="no-referrer"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
 
-        {/* LEFT MARQUEE BULBS (Frame 4 placement along left vertical edge) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1 sm:left-1.5 inset-y-8 sm:inset-y-10 z-20 flex flex-col items-center justify-between"
-        >
-          {SIDE_BULBS.map((_, i) => (
-            <span
-              key={`left-${i}`}
-              ref={setBulbRef(SIDE_BULBS.length - 1 - i)}
-              className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-[opacity,transform,background-color,box-shadow] duration-150"
-            />
-          ))}
-        </div>
+          {/* Measured crimson/dark contrast scrim */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#1a050b]/85 via-[#180612]/72 to-[#0b0614]/84"
+          />
 
-        {/* RIGHT MARQUEE BULBS (Frame 4 placement along right vertical edge) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-1 sm:right-1.5 inset-y-8 sm:inset-y-10 z-20 flex flex-col items-center justify-between"
-        >
-          {SIDE_BULBS.map((_, i) => (
-            <span
-              key={`right-${i}`}
-              ref={setBulbRef(SIDE_BULBS.length + TOP_BULBS.length + i)}
-              className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-[opacity,transform,background-color,box-shadow] duration-150"
-            />
-          ))}
-        </div>
-
-        {/* Two-column editorial interior */}
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 px-8 py-12 sm:px-14 sm:py-16 lg:px-20 lg:py-16 items-center">
-          {/* Left Column: Intro & Quote */}
-          <div className="lg:col-span-5 space-y-6">
-            <div>
-              <p className="text-xs tracking-[0.22em] uppercase text-[#C99D38] font-medium mb-3">
-                Inside The Rules
-              </p>
-              <h2
-                id="inside-rules-heading"
-                className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-white leading-[1.12]"
-              >
-                Five Rules From The Rehearsal Room, For Any Room You Love.
-              </h2>
-            </div>
-
-            <div className="space-y-4 text-sm sm:text-[15px] text-white leading-relaxed">
-              <p>
-                Diane’s five theatre rules are for anyone who wants to do their best work
-                while showing up for the people around them.
-              </p>
-              <p>
-                What begins onstage can help you collaborate, practise and make good work
-                anywhere.
-              </p>
-            </div>
-
-            <blockquote className="py-3 border-y border-white/15">
-              <p className="font-serif italic text-lg sm:text-xl text-white">
-                “Take what you like and leave the rest.”
-              </p>
-            </blockquote>
-
-            <button
-              type="button"
-              onClick={handleFocusRules}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#F9BD0B] hover:bg-[#ffd03b] text-[#111111] font-semibold text-xs sm:text-sm tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-white"
-            >
-              See the Five Rules
-              <ArrowRight className="w-4 h-4" />
-            </button>
+          {/* TOP MARQUEE BULBS */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-6 sm:inset-x-10 top-1 sm:top-1.5 z-20 flex items-center justify-between"
+          >
+            {TOP_BULBS.map((_, i) => (
+              <span
+                key={`top-${i}`}
+                ref={setBulbRef(SIDE_BULBS.length + i)}
+                className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-[opacity,transform,background-color,box-shadow] duration-150"
+              />
+            ))}
           </div>
 
-          {/* Right Column: Five Numbered Rules */}
-          <div className="lg:col-span-7 space-y-4">
-            <div>
-              <h3 className="font-sans text-xl sm:text-2xl font-bold text-white tracking-tight">
-                The Rules
-              </h3>
-              <p className="text-xs sm:text-sm text-white mt-1">
-                Tear this page out and tape it to the dressing-room mirror.
-              </p>
-            </div>
+          {/* LEFT MARQUEE BULBS */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1 sm:left-1.5 inset-y-8 sm:inset-y-10 z-20 flex flex-col items-center justify-between"
+          >
+            {SIDE_BULBS.map((_, i) => (
+              <span
+                key={`left-${i}`}
+                ref={setBulbRef(SIDE_BULBS.length - 1 - i)}
+                className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-[opacity,transform,background-color,box-shadow] duration-150"
+              />
+            ))}
+          </div>
 
-            <ol
-              ref={rulesListRef}
-              className="divide-y divide-white/15 border-t border-b border-white/15"
+          {/* RIGHT MARQUEE BULBS */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-1 sm:right-1.5 inset-y-8 sm:inset-y-10 z-20 flex flex-col items-center justify-between"
+          >
+            {SIDE_BULBS.map((_, i) => (
+              <span
+                key={`right-${i}`}
+                ref={setBulbRef(SIDE_BULBS.length + TOP_BULBS.length + i)}
+                className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full transition-[opacity,transform,background-color,box-shadow] duration-150"
+              />
+            ))}
+          </div>
+
+          {/* Horizontal 3-book track inside the marquee frame */}
+          <div className="relative z-10 w-full overflow-hidden">
+            <div
+              ref={trackRef}
+              className="flex flex-col lg:flex-row lg:w-[300%] lg:flex-nowrap divide-y lg:divide-y-0 divide-white/15 will-change-transform"
             >
-              {THEATRE_RULES.map((rule, idx) => (
-                <li
-                  key={rule}
-                  className={`flex items-center gap-4 sm:gap-5 py-4 transition-colors duration-300 ${
-                    highlightedRule === idx ? 'bg-white/10 -mx-3 px-3 rounded' : ''
-                  }`}
+              {BOOKS.map((book, idx) => (
+                <div
+                  key={book.id}
+                  ref={(el) => {
+                    slideRefs.current[idx] = el;
+                  }}
+                  className="w-full lg:w-1/3 lg:shrink-0 px-7 py-10 sm:px-14 sm:py-12 lg:px-16 lg:py-12 xl:py-14"
                 >
-                  <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-[#F9BD0B] text-[#111111] font-bold text-sm tabular-nums flex items-center justify-center shrink-0 shadow-sm">
-                    {idx + 1}
-                  </span>
-                  <span className="text-sm sm:text-base font-medium text-white leading-snug">
-                    {rule}
-                  </span>
-                </li>
-              ))}
-            </ol>
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                    {/* Left: Book Name, Conversational Content & Single CTA */}
+                    <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+                      <div>
+                        <p className="text-xs tracking-[0.22em] uppercase text-[#C99D38] font-semibold mb-2.5">
+                          Book 0{idx + 1} of 0{BOOKS.length} · {book.subtitle}
+                        </p>
+                        <h2 className="font-serif text-3xl sm:text-4xl lg:text-[2.85rem] text-white leading-[1.1]">
+                          {book.title}
+                        </h2>
+                      </div>
 
-            <p className="text-xs sm:text-sm text-white pt-1">
-              From the rehearsal room to wherever life takes you.
-            </p>
+                      <div className="space-y-4 text-sm sm:text-base lg:text-[17px] text-white leading-relaxed max-w-xl">
+                        {book.showcaseParagraphs.map((paragraph) => (
+                          <p key={paragraph}>{paragraph}</p>
+                        ))}
+                      </div>
+
+                      <div className="pt-1">
+                        <button
+                          type="button"
+                          onClick={() => onSelectBook(book)}
+                          className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-[#F9BD0B] hover:bg-[#ffd03b] text-[#111111] font-semibold text-xs sm:text-sm tracking-wide transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-white"
+                        >
+                          {book.showcaseCta}
+                          <ArrowRight className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Right: Matching Book Cover */}
+                    <div className="lg:col-span-5 flex items-center justify-center relative">
+                      <div
+                        aria-hidden="true"
+                        className="absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full bg-[#F9BD0B]/15 blur-3xl pointer-events-none"
+                      />
+                      <img
+                        src={book.coverSrc}
+                        alt={`${book.title} book cover`}
+                        referrerPolicy="no-referrer"
+                        className="relative z-10 w-44 sm:w-56 lg:w-auto lg:h-[400px] xl:h-[440px] object-contain drop-shadow-[0_28px_46px_rgba(0,0,0,0.92)]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Desktop book progress indicators inside bottom of frame */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:flex relative z-10 items-center justify-center gap-6 pb-5 pt-1 text-xs tracking-[0.18em] uppercase"
+          >
+            {BOOKS.map((book, idx) => (
+              <div
+                key={book.id}
+                className={`flex items-center gap-2 transition-colors duration-200 ${
+                  activeIndex === idx ? 'text-[#F9BD0B] font-semibold' : 'text-white/45'
+                }`}
+              >
+                <span
+                  className={`h-1.5 rounded-full transition-all duration-200 ${
+                    activeIndex === idx ? 'w-6 bg-[#F9BD0B]' : 'w-1.5 bg-white/35'
+                  }`}
+                />
+                <span>{book.title}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>

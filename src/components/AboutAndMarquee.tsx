@@ -159,25 +159,26 @@ export function AboutAndMarquee() {
             <div ref={bioCopyRef} className="max-w-xl space-y-6">
               <div>
                 <p className="text-xs tracking-[0.22em] uppercase text-[#C99D38] font-medium mb-3">
-                  About the Author
+                  Meet Diane
                 </p>
                 <h2
                   id="about-heading"
                   className="font-serif text-3xl sm:text-4xl lg:text-[2.65rem] text-white leading-[1.14]"
                 >
-                  Writer, actor and director, creating experiences, not just performances.
+                  A warm voice from the stage, writing books that feel like a conversation.
                 </h2>
               </div>
 
               <div className="space-y-4 text-sm sm:text-[15px] text-white leading-relaxed">
                 <p>
-                  Diane Taveau is a writer, actor and director. She brings experience from
-                  the stage, the rehearsal room and the classroom to her books and creative
-                  work.
+                  Welcome in. Diane Taveau has spent her whole life around theatre people,
+                  starting on her first stage at eight and writing her very first play at
+                  ten.
                 </p>
                 <p>
-                  Her work spans theatre, writing and directing, with a focus on collaboration
-                  and helping people find their voice.
+                  Whether she is cheering on a cast from the director’s chair or writing
+                  bedtime stories for families at home, her books feel like sitting down for
+                  coffee with someone who genuinely wants you to thrive.
                 </p>
               </div>
 

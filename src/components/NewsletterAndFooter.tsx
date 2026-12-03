@@ -18,7 +18,7 @@ export function NewsletterSection() {
 
     if (!isValidEmail) {
       setStatus('error');
-      setMessage('Please enter a valid email address.');
+      setMessage('Hmm, that doesn’t look like an email. Mind checking it again?');
       return;
     }
 
@@ -35,7 +35,7 @@ export function NewsletterSection() {
     }
 
     setStatus('success');
-    setMessage('You’re on the list — look out for book news and stage dispatches.');
+    setMessage('You’re in! Watch your inbox for book news and stage updates.');
     setEmail('');
   };
 
@@ -60,10 +60,11 @@ export function NewsletterSection() {
             id="newsletter-heading"
             className="font-serif text-3xl sm:text-5xl text-white leading-[1.12]"
           >
-            Book News, Premieres And The Odd Rule.
+            Pull Up a Seat for Book Releases and Stage Updates.
           </h2>
           <p className="text-sm sm:text-[15px] text-white max-w-md mx-auto leading-relaxed">
-            Join Diane’s mailing list for news about books, shows and what’s happening next.
+            We would love to have you along. Join Diane’s list for new book launches,
+            special editions, and warm notes straight from backstage.
           </p>
 
           <form
@@ -143,7 +144,7 @@ export function SiteFooter({ onSelectBook }: SiteFooterProps) {
                 </div>
               </div>
               <p className="text-sm text-zinc-400 leading-relaxed max-w-xs">
-                Books, plays and lessons from a life in the theatre.
+                Warm stories, plays, and gentle wisdom worth keeping on your shelf.
               </p>
             </div>
 
@@ -235,7 +236,7 @@ export function SiteFooter({ onSelectBook }: SiteFooterProps) {
 
           <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
             <p>© Diane Taveau. All rights reserved.</p>
-            <p>Any day on the stage is a good day.</p>
+            <p>Written with heart from the rehearsal room to your home.</p>
           </div>
         </div>
       </footer>

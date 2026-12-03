@@ -94,7 +94,7 @@ export function BookDetailModal({ book, onClose, onAddToCart }: BookDetailModalP
 
             <div className="pt-2 border-t border-white/10 text-xs text-zinc-300 flex items-center gap-2">
               <BookOpen className="w-4 h-4 text-[#F9BD0B] shrink-0" />
-              <span>Recommended for {book.audience}</span>
+              <span>A favorite for {book.audience}</span>
             </div>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
