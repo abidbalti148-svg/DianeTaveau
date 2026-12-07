@@ -194,10 +194,10 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                   />
                 </div>
 
-                {/* Navy School Edition Cover overlapping lower-left edge */}
+                {/* School Edition Cover overlapping lower-left edge */}
                 <div className="absolute left-2 sm:left-4 lg:left-0 bottom-0 w-36 sm:w-48 lg:w-52 xl:w-56 z-10 pointer-events-none">
                   <img
-                    src="/assets/extracted/book-school-edition.png"
+                    src={schoolBook.coverSrc}
                     alt="The Rules: School Edition cover"
                     referrerPolicy="no-referrer"
                     className="w-full h-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.92)]"
