@@ -19,9 +19,9 @@ interface CoverRect {
 }
 
 const HERO_SCRUB_VIDEO_SRC = '/assets/extracted/hero-reveal-scrub-v2.mp4';
-const HERO_POSTER_SRC = '/assets/extracted/hero-reveal-poster-v2.jpg';
-const HERO_FINAL_IMAGE_SRC = '/assets/extracted/hero-reveal-final-v2.jpg';
-const STAGE_THREE_PATCH_SRC = '/assets/extracted/stage-three-patch-v2.png';
+const HERO_POSTER_SRC = '/assets/extracted/hero-reveal-poster-v2.webp';
+const HERO_FINAL_IMAGE_SRC = '/assets/extracted/hero-reveal-final-v2.webp';
+const STAGE_THREE_PATCH_SRC = '/assets/extracted/stage-three-patch-v2.webp';
 
 const DEFAULT_VIDEO_W = 1280;
 const DEFAULT_VIDEO_H = 720;
@@ -687,8 +687,10 @@ export function HeroAndBooksScene({ onSelectBook, children }: HeroAndBooksSceneP
           <div className="sticky top-0 h-screen w-full overflow-hidden">
             <img
               ref={theatreBgImgRef}
-              src="/assets/aistudio/dark-theatre-with-seats-2160x3840_a8b81140.png"
+              src="/assets/extracted/dark-theatre-backdrop.webp"
               alt=""
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-auto min-h-full object-cover will-change-transform"
             />

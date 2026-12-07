@@ -187,8 +187,10 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
               >
                 <div className="relative overflow-hidden rounded-sm shadow-[0_28px_70px_rgba(0,0,0,0.92)] w-full aspect-[16/13] lg:aspect-auto lg:h-[73vh] lg:max-h-[760px]">
                   <img
-                    src="/assets/aistudio/Rectangle_10__1__27ac9fda.png"
+                    src="/assets/extracted/school-cast.webp"
                     alt="Diane Taveau and fellow cast members in blue stage suits in front of a red theatre curtain"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -199,6 +201,8 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                   <img
                     src={schoolBook.coverSrc}
                     alt="The Rules: School Edition cover"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-auto object-contain drop-shadow-[0_24px_38px_rgba(0,0,0,0.92)]"
                   />
@@ -219,8 +223,10 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
               <div className="lg:col-span-7 lg:pr-6">
                 <div className="relative overflow-hidden rounded-sm shadow-[0_28px_70px_rgba(0,0,0,0.92)] bg-[#0b0b0b] w-full aspect-[16/13] lg:aspect-auto lg:h-[73vh] lg:max-h-[760px]">
                   <img
-                    src="/assets/aistudio/image_4efa281f.png"
+                    src="/assets/extracted/stage-desk.webp"
                     alt="Diane Taveau performing onstage seated beside a vintage desk and radio"
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover object-top"
                   />

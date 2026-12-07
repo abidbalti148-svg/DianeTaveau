@@ -172,9 +172,11 @@ export function InsideTheRules({ onSelectBook }: InsideTheRulesProps) {
         >
           {/* Clean borderless theatre auditorium artwork background */}
           <img
-            src="/assets/extracted/theatre-auditorium-inner.jpg"
+            src="/assets/extracted/theatre-auditorium-inner.webp"
             alt=""
             aria-hidden="true"
+            loading="lazy"
+            decoding="async"
             referrerPolicy="no-referrer"
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
@@ -280,6 +282,8 @@ export function InsideTheRules({ onSelectBook }: InsideTheRulesProps) {
                       <img
                         src={book.coverSrc}
                         alt={`${book.title} book cover`}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="relative z-10 w-44 sm:w-56 lg:w-auto lg:h-[400px] xl:h-[440px] object-contain drop-shadow-[0_28px_46px_rgba(0,0,0,0.92)]"
                       />

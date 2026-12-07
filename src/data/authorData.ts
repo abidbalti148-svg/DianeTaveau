@@ -19,7 +19,7 @@ export const BOOKS: BookItem[] = [
     title: 'The Rules',
     subtitle: 'Hardcover & Paperback',
     description: 'Five simple, unforgettable habits from the stage that bring confidence into every room. Pick up your copy today.',
-    coverSrc: '/assets/extracted/book-the-rules-v2.png',
+    coverSrc: '/assets/extracted/book-the-rules-v2.webp',
     editionNote:
       'Born in warm, lively rehearsal rooms, these five honest habits have guided countless casts through opening night jitters and everyday life. Easy to read in one sitting and impossible to forget, it is the book you will buy once and gift to everyone you care about.',
     audience: 'Performers, creative teams, and anyone looking for a lift',
@@ -36,7 +36,7 @@ export const BOOKS: BookItem[] = [
     title: 'The Rules: School Edition',
     subtitle: 'Student & Classroom Edition',
     description: 'Give young actors and drama clubs the confidence to shine onstage and support each other every step of the way.',
-    coverSrc: '/assets/extracted/book-school-edition-v2.png',
+    coverSrc: '/assets/extracted/book-school-edition-v2.webp',
     editionNote:
       'A favorite for drama teachers, youth directors, and student casts everywhere. Full of heartfelt encouragement that calms opening night butterflies, builds real teamwork, and makes every rehearsal feel welcoming.',
     audience: 'Drama teachers, student casts, and young performers',
@@ -53,7 +53,7 @@ export const BOOKS: BookItem[] = [
     title: 'The Snail and the Sloth',
     subtitle: 'Illustrated Picture Book',
     description: 'A heartwarming bedtime tale wrapped in patience, kindness, and a gentle reminder to savor every moment.',
-    coverSrc: '/assets/extracted/book-snail-sloth.png',
+    coverSrc: '/assets/extracted/book-snail-sloth.webp',
     editionNote:
       'In a world always rushing to the next thing, two lovable friends invite your little ones to slow down, smile, and love exactly who they are. A cozy read aloud keepsake families reach for night after night.',
     audience: 'Kids, parents, and cozy bedtime readers',

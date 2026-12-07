@@ -147,8 +147,10 @@ export function AboutAndMarquee() {
           >
             <img
               ref={portraitImgRef}
-              src="/assets/extracted/diane-portrait.png"
+              src="/assets/extracted/diane-portrait.webp"
               alt="Portrait of Diane Taveau, author, actor and theatre director"
+              loading="lazy"
+              decoding="async"
               referrerPolicy="no-referrer"
               className="w-full h-full object-cover object-top will-change-transform"
             />
@@ -219,6 +221,8 @@ export function AboutAndMarquee() {
                   src="/assets/aistudio/image_29_d02b9c95.png"
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-16 sm:w-24 lg:w-28 h-auto object-contain opacity-30 invert shrink-0"
                 />
@@ -240,6 +244,8 @@ export function AboutAndMarquee() {
                   src="/assets/aistudio/image_29_d02b9c95.png"
                   alt=""
                   aria-hidden="true"
+                  loading="lazy"
+                  decoding="async"
                   referrerPolicy="no-referrer"
                   className="w-16 sm:w-24 lg:w-28 h-auto object-contain opacity-30 invert shrink-0"
                 />
