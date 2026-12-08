@@ -18,31 +18,31 @@ interface CoverRect {
   height: number;
 }
 
-const HERO_SCRUB_VIDEO_SRC = '/assets/extracted/hero-reveal-scrub-v2.mp4';
-const HERO_POSTER_SRC = '/assets/extracted/hero-reveal-poster-v2.webp';
-const HERO_FINAL_IMAGE_SRC = '/assets/extracted/hero-reveal-final-v2.webp';
-const STAGE_THREE_PATCH_SRC = '/assets/extracted/stage-three-patch-v2.webp';
+const HERO_SCRUB_VIDEO_SRC = '/assets/extracted/hero-reveal-scrub-v3.mp4';
+const HERO_POSTER_SRC = '/assets/extracted/hero-reveal-poster-v3.webp';
+const HERO_FINAL_IMAGE_SRC = '/assets/extracted/hero-reveal-final-v3.webp';
+const STAGE_THREE_PATCH_SRC = '/assets/extracted/stage-three-patch-v3.webp';
 
 const DEFAULT_VIDEO_W = 1280;
 const DEFAULT_VIDEO_H = 720;
 
-// Normalized coordinates in the 1280x720 held reveal frame (t = 9.92s), indexed by BOOKS order:
+// Normalized coordinates in the 1280x720 held reveal frame (t = 9.90s), indexed by BOOKS order:
 // [0] The Rules (center pedestal), [1] School Edition (right pedestal), [2] Snail & Sloth (left pedestal)
 const STAGE_BOOK_NORMS: CoverRect[] = [
-  { left: 0.42734, top: 0.22778, width: 0.14922, height: 0.42639 },
-  { left: 0.64375, top: 0.33333, width: 0.15625, height: 0.43889 },
-  { left: 0.19375, top: 0.32778, width: 0.16094, height: 0.44444 },
+  { left: 0.42500, top: 0.22917, width: 0.15469, height: 0.42361 },
+  { left: 0.64219, top: 0.33194, width: 0.15859, height: 0.44167 },
+  { left: 0.19063, top: 0.33333, width: 0.16250, height: 0.43889 },
 ];
 
 // Clean 3-pedestal stage patch removing all 3 baked-in books during takeoff
 const STAGE_THREE_PATCH_NORMS: CoverRect = {
-  left: 0.175,
+  left: 0.16875,
   top: 0.18889,
-  width: 0.65,
-  height: 0.61111,
+  width: 0.6625,
+  height: 0.61667,
 };
 
-const HOLD_REVEAL_TIME_MAX = 9.92;
+const HOLD_REVEAL_TIME_MAX = 9.90;
 
 function getObjectCoverRect(
   container: CoverRect,
