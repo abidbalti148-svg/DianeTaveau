@@ -8,10 +8,12 @@ import { InsideTheRules } from './components/InsideTheRules';
 import { SchoolEdition } from './components/SchoolEdition';
 import { NewsletterSection, SiteFooter } from './components/NewsletterAndFooter';
 import { BookDetailModal } from './components/BookDetailModal';
+import { ReelModal } from './components/ReelModal';
 import { BookItem } from './data/authorData';
 
 export default function App() {
   const [selectedBook, setSelectedBook] = useState<BookItem | null>(null);
+  const [reelOpen, setReelOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
 
@@ -90,11 +92,19 @@ export default function App() {
       <HeroAndBooksScene onSelectBook={setSelectedBook}>
         <AboutAndMarquee />
         <InsideTheRules onSelectBook={setSelectedBook} />
-        <SchoolEdition onOpenSchoolOrder={setSelectedBook} />
+        <SchoolEdition
+          onOpenSchoolOrder={setSelectedBook}
+          onWatchReel={() => setReelOpen(true)}
+        />
         <NewsletterSection />
       </HeroAndBooksScene>
 
-      <SiteFooter onSelectBook={setSelectedBook} />
+      <SiteFooter
+        onSelectBook={setSelectedBook}
+        onWatchReel={() => setReelOpen(true)}
+      />
+
+      <ReelModal open={reelOpen} onClose={() => setReelOpen(false)} />
 
       <BookDetailModal
         book={selectedBook}

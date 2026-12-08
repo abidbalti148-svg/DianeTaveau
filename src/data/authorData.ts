@@ -71,7 +71,6 @@ export const AUTHOR_STATS = [
   { value: '8', label: 'Age she first stepped onstage' },
   { value: '10', label: 'Age she wrote her first play' },
   { value: '15', label: 'Years in the director’s chair' },
-  { value: '3', label: 'Years of theatre training' },
 ];
 
 export const SCHOOL_HIGHLIGHTS = [

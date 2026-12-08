@@ -4,6 +4,7 @@ import { BOOKS, BookItem } from '../data/authorData';
 
 interface SiteFooterProps {
   onSelectBook: (book: BookItem) => void;
+  onWatchReel: () => void;
 }
 
 export function NewsletterSection() {
@@ -116,9 +117,9 @@ export function NewsletterSection() {
   );
 }
 
-export function SiteFooter({ onSelectBook }: SiteFooterProps) {
+export function SiteFooter({ onSelectBook, onWatchReel }: SiteFooterProps) {
   const handleWatchReel = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onWatchReel();
   };
 
   return (
@@ -139,7 +140,7 @@ export function SiteFooter({ onSelectBook }: SiteFooterProps) {
                     Diane Taveau
                   </div>
                   <div className="text-xs text-zinc-400 mt-0.5">
-                    Author · Writer · Director
+                    Actor · Author · Director
                   </div>
                 </div>
               </div>

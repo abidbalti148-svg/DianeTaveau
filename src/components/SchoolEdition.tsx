@@ -8,9 +8,10 @@ gsap.registerPlugin(ScrollTrigger);
 
 interface SchoolEditionProps {
   onOpenSchoolOrder: (book: BookItem) => void;
+  onWatchReel: () => void;
 }
 
-export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
+export function SchoolEdition({ onOpenSchoolOrder, onWatchReel }: SchoolEditionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -113,7 +114,7 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
   }, []);
 
   const handleWatchReel = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    onWatchReel();
   };
 
   return (
@@ -284,7 +285,7 @@ export function SchoolEdition({ onOpenSchoolOrder }: SchoolEditionProps) {
                   <button
                     type="button"
                     onClick={handleWatchReel}
-                    className="inline-flex items-center gap-4 pl-4 pr-9 py-3.5 rounded-2xl bg-[#F9BD0B] hover:bg-[#ffd03b] text-[#161411] shadow-[0_14px_34px_rgba(249,189,11,0.2)] transition-colors focus-visible:outline-2 focus-visible:outline-white group"
+                    className="inline-flex items-center gap-4 pl-4 pr-9 py-3.5 rounded-2xl bg-[#F9BD0B] hover:bg-[#ffd03b] text-[#161411] shadow-[0_14px_34px_rgba(249,189,11,0.2)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-white group"
                   >
                     <span className="w-12 h-12 rounded-full bg-[#1C1914] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
                       <Play className="w-4 h-4 text-[#E5E5E5] fill-[#E5E5E5] ml-0.5" />

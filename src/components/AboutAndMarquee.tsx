@@ -6,27 +6,27 @@ import { AUTHOR_STATS } from '../data/authorData';
 gsap.registerPlugin(ScrollTrigger);
 
 const MARQUEE_ROW_ONE = [
+  'Actor',
   'Author',
-  'Writer',
   'Director',
+  'Actor',
   'Author',
-  'Writer',
   'Director',
+  'Actor',
   'Author',
-  'Writer',
   'Director',
 ];
 
 const MARQUEE_ROW_TWO = [
-  'Writer',
-  'Director',
   'Author',
-  'Writer',
   'Director',
+  'Actor',
   'Author',
-  'Writer',
   'Director',
+  'Actor',
   'Author',
+  'Director',
+  'Actor',
 ];
 
 export function AboutAndMarquee() {
@@ -173,7 +173,7 @@ export function AboutAndMarquee() {
 
               <div className="space-y-4 text-sm sm:text-[15px] text-white leading-relaxed">
                 <p>
-                  Welcome in. Diane Taveau has spent her whole life around theatre people,
+                  Diane Taveau has spent her whole life around theatre people,
                   starting on her first stage at eight and writing her very first play at
                   ten.
                 </p>
@@ -184,8 +184,8 @@ export function AboutAndMarquee() {
                 </p>
               </div>
 
-              {/* Four Stats */}
-              <div className="pt-4 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-5 border-t border-white/10">
+              {/* Three Stats */}
+              <div className="pt-4 grid grid-cols-3 gap-5 sm:gap-6 border-t border-white/10">
                 {AUTHOR_STATS.map((stat) => (
                   <div key={stat.label} className="space-y-1.5">
                     <div className="text-3xl sm:text-4xl font-semibold text-white tabular-nums tracking-tight">
@@ -200,7 +200,7 @@ export function AboutAndMarquee() {
         </div>
       </section>
 
-      {/* OVERSIZED AUTHOR / WRITER / DIRECTOR OPPOSING MARQUEE */}
+      {/* OVERSIZED ACTOR / AUTHOR / DIRECTOR OPPOSING MARQUEE */}
       <section
         ref={marqueeWrapRef}
         aria-label="Creative disciplines"
