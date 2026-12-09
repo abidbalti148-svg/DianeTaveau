@@ -73,8 +73,8 @@ export function Navbar({ cartCount, user, onOpenAuth, onOpenCart }: NavbarProps)
             <span className="font-serif text-lg sm:text-xl text-white tracking-wide drop-shadow">
               Diane Taveau
             </span>
-            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.24em] text-[#C99D38] font-medium mt-0.5">
-              Author · Director
+            <span className="text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-[#C99D38] font-medium mt-0.5 whitespace-nowrap">
+              Actor · Author · Director
             </span>
           </span>
         </a>
