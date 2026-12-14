@@ -53,7 +53,7 @@ export const BOOKS: BookItem[] = [
     title: 'The Snail and the Sloth',
     subtitle: 'Illustrated Picture Book',
     description: 'A heartwarming bedtime tale wrapped in patience, kindness, and a gentle reminder to savor every moment.',
-    coverSrc: '/assets/extracted/book-snail-sloth.webp',
+    coverSrc: '/assets/extracted/book-snail-sloth-v2.webp',
     editionNote:
       'In a world always rushing to the next thing, two lovable friends invite your little ones to slow down, smile, and love exactly who they are. A cozy read aloud keepsake families reach for night after night.',
     audience: 'Kids, parents, and cozy bedtime readers',

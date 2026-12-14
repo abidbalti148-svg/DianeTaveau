@@ -139,8 +139,8 @@ export function ReelModal({ open, onClose }: ReelModalProps) {
           {activeTab === 'reel' ? (
             <div className="relative aspect-video w-full overflow-hidden rounded-xl bg-black border border-white/10">
               <video
-                src="/assets/extracted/hero-reveal-scrub-v3.mp4"
-                poster="/assets/extracted/hero-reveal-poster-v3.webp"
+                src="/assets/extracted/hero-reveal-scrub-v5.mp4"
+                poster="/assets/extracted/hero-reveal-poster-v5.webp"
                 controls
                 autoPlay
                 playsInline
